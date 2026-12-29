@@ -10,33 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ClientesRouteImport } from './routes/clientes'
+import { Route as ConfiguracionRouteImport } from './routes/configuracion'
+import { Route as FilamentosRouteImport } from './routes/filamentos'
+import { Route as HistorialRouteImport } from './routes/historial'
+import { Route as MaquinasRouteImport } from './routes/maquinas'
+import { Route as NuevoRouteImport } from './routes/nuevo'
+import { Route as PresupuestosIdRouteImport } from './routes/presupuestos.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ClientesRoute = ClientesRouteImport.update({
+  id: '/clientes',
+  path: '/clientes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConfiguracionRoute = ConfiguracionRouteImport.update({
+  id: '/configuracion',
+  path: '/configuracion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FilamentosRoute = FilamentosRouteImport.update({
+  id: '/filamentos',
+  path: '/filamentos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HistorialRoute = HistorialRouteImport.update({
+  id: '/historial',
+  path: '/historial',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MaquinasRoute = MaquinasRouteImport.update({
+  id: '/maquinas',
+  path: '/maquinas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NuevoRoute = NuevoRouteImport.update({
+  id: '/nuevo',
+  path: '/nuevo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PresupuestosIdRoute = PresupuestosIdRouteImport.update({
+  id: '/presupuestos/$id',
+  path: '/presupuestos/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/clientes': typeof ClientesRoute
+  '/configuracion': typeof ConfiguracionRoute
+  '/filamentos': typeof FilamentosRoute
+  '/historial': typeof HistorialRoute
+  '/maquinas': typeof MaquinasRoute
+  '/nuevo': typeof NuevoRoute
+  '/presupuestos/$id': typeof PresupuestosIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/clientes': typeof ClientesRoute
+  '/configuracion': typeof ConfiguracionRoute
+  '/filamentos': typeof FilamentosRoute
+  '/historial': typeof HistorialRoute
+  '/maquinas': typeof MaquinasRoute
+  '/nuevo': typeof NuevoRoute
+  '/presupuestos/$id': typeof PresupuestosIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/clientes': typeof ClientesRoute
+  '/configuracion': typeof ConfiguracionRoute
+  '/filamentos': typeof FilamentosRoute
+  '/historial': typeof HistorialRoute
+  '/maquinas': typeof MaquinasRoute
+  '/nuevo': typeof NuevoRoute
+  '/presupuestos/$id': typeof PresupuestosIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/clientes'
+    | '/configuracion'
+    | '/filamentos'
+    | '/historial'
+    | '/maquinas'
+    | '/nuevo'
+    | '/presupuestos/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/clientes'
+    | '/configuracion'
+    | '/filamentos'
+    | '/historial'
+    | '/maquinas'
+    | '/nuevo'
+    | '/presupuestos/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/clientes'
+    | '/configuracion'
+    | '/filamentos'
+    | '/historial'
+    | '/maquinas'
+    | '/nuevo'
+    | '/presupuestos/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ClientesRoute: typeof ClientesRoute
+  ConfiguracionRoute: typeof ConfiguracionRoute
+  FilamentosRoute: typeof FilamentosRoute
+  HistorialRoute: typeof HistorialRoute
+  MaquinasRoute: typeof MaquinasRoute
+  NuevoRoute: typeof NuevoRoute
+  PresupuestosIdRoute: typeof PresupuestosIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +143,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/clientes': {
+      id: '/clientes'
+      path: '/clientes'
+      fullPath: '/clientes'
+      preLoaderRoute: typeof ClientesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/configuracion': {
+      id: '/configuracion'
+      path: '/configuracion'
+      fullPath: '/configuracion'
+      preLoaderRoute: typeof ConfiguracionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/filamentos': {
+      id: '/filamentos'
+      path: '/filamentos'
+      fullPath: '/filamentos'
+      preLoaderRoute: typeof FilamentosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/historial': {
+      id: '/historial'
+      path: '/historial'
+      fullPath: '/historial'
+      preLoaderRoute: typeof HistorialRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/maquinas': {
+      id: '/maquinas'
+      path: '/maquinas'
+      fullPath: '/maquinas'
+      preLoaderRoute: typeof MaquinasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nuevo': {
+      id: '/nuevo'
+      path: '/nuevo'
+      fullPath: '/nuevo'
+      preLoaderRoute: typeof NuevoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/presupuestos/$id': {
+      id: '/presupuestos/$id'
+      path: '/presupuestos/$id'
+      fullPath: '/presupuestos/$id'
+      preLoaderRoute: typeof PresupuestosIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ClientesRoute: ClientesRoute,
+  ConfiguracionRoute: ConfiguracionRoute,
+  FilamentosRoute: FilamentosRoute,
+  HistorialRoute: HistorialRoute,
+  MaquinasRoute: MaquinasRoute,
+  NuevoRoute: NuevoRoute,
+  PresupuestosIdRoute: PresupuestosIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

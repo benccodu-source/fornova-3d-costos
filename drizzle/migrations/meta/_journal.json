@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798562126393,
+      "tag": "0000_fornova_shared_pricing_system",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798562176035,
+      "tag": "0001_snapshot_filament_price_on_quotes",
+      "breakpoints": true
+    }
+  ]
+}
